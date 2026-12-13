@@ -2,7 +2,7 @@
 
 # Political geography
 
-About 300 UK council areas, counties and cities across England, Scotland, Wales and Northern Ireland, each with its type, parent county, council website and a link to its boundary file. A partial, work-in-progress list: Greater London, for example, has 26 of its 33 councils.
+About 300 UK council areas, counties and cities across England, Scotland, Wales and Northern Ireland, each with its type and parent county, and for most a council website and a link to its boundary file. A partial, work-in-progress list: Greater London, for example, has 26 of its 33 councils.
 
 Intent of this project is to reduce the complexity in ISO_3166-2 and provide code/data that may support that effort.
 
