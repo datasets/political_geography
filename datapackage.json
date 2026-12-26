@@ -1,5 +1,5 @@
 {
-  "name": "political-geography",
+  "name": "political_geography",
   "title": "UK Local Council Areas",
   "description": "The UK has 361 local council areas, and South East England has more than any other region, 64. The main file lists every one as of May 2026, with its official code, type, county, region and nation, from the Office for National Statistics. An older, partial list adds council websites and links to boundary files; some of the councils in it have since been abolished.",
   "profile": "data-package",
