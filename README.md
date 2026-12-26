@@ -2,7 +2,16 @@
 
 # Political geography
 
-About 300 UK council areas, counties and cities across England, Scotland, Wales and Northern Ireland, each with its type and parent county, and for most a council website and a link to its boundary file. A partial, work-in-progress list: Greater London, for example, has 26 of its 33 councils.
+The UK has 361 local council areas, and South East England has more than any other region, 64. The main file lists every one as of May 2026, with its official code, type, county, region and nation, from the Office for National Statistics. An older, partial list adds council websites and links to boundary files; some of the councils in it have since been abolished.
+
+## Files
+
+- `data/uk-council-areas.csv`: all 361 council areas in May 2026. County councils sit above the English districts, so they appear in the `county` column, not as rows of their own. Built by `scripts/councils.py`.
+- `data/uk_eng.csv`: the older list, put together by hand around 2020. About 120 of today's council areas are missing from it, or are there under a county or a shorter name. It still lists the districts of Northamptonshire (abolished in 2021), and of Cumbria, North Yorkshire and Somerset (abolished in 2023), and Dyfed, abolished in 1996. Its `tag` column calls many ordinary districts boroughs. Use the first file for a current list.
+
+The council areas file contains public sector information from the Office for National Statistics licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+## About the project
 
 Intent of this project is to reduce the complexity in ISO_3166-2 and provide code/data that may support that effort.
 

@@ -1,9 +1,14 @@
 {
   "name": "political-geography",
   "title": "UK Local Council Areas",
-  "description": "About 300 UK council areas, counties and cities across England, Scotland, Wales and Northern Ireland, each with its type and parent county, and for most a council website and a link to its boundary file. A partial, work-in-progress list: Greater London, for example, has 26 of its 33 councils.",
+  "description": "The UK has 361 local council areas, and South East England has more than any other region, 64. The main file lists every one as of May 2026, with its official code, type, county, region and nation, from the Office for National Statistics. An older, partial list adds council websites and links to boundary files; some of the councils in it have since been abolished.",
   "profile": "data-package",
   "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0 (council areas file)"
+    },
     {
       "name": "ODC-PDDL-1.0",
       "path": "http://opendatacommons.org/licenses/pddl/",
@@ -12,12 +17,63 @@
   ],
   "sources": [
     {
-      "name": "Political geography project",
-      "path": "https://datahub.io/core/political_geography",
-      "title": "Political geography"
+      "name": "Office for National Statistics",
+      "title": "ONS Open Geography: Ward to Local Authority District to Region to Country lookup, May 2026",
+      "path": "https://www.arcgis.com/home/item.html?id=79e0950fa93446b996d0f3f95537ab6d"
+    },
+    {
+      "name": "statistics.data.gov.uk",
+      "title": "ONS geography linked data (boundary links in the older list)",
+      "path": "https://statistics.data.gov.uk"
     }
   ],
   "resources": [
+    {
+      "name": "uk-council-areas",
+      "path": "data/uk-council-areas.csv",
+      "title": "UK council areas, May 2026",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "profile": "tabular-data-resource",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ONS code of the council area"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the council area"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Unitary authority, district, metropolitan borough, London borough, City of London, council area (Scotland) or principal area (Wales)"
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County, for English districts that have a county council above them; blank elsewhere"
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Region of England, or the nation for Scotland, Wales and Northern Ireland"
+          },
+          {
+            "name": "nation",
+            "type": "string",
+            "description": "England, Scotland, Wales or Northern Ireland"
+          }
+        ],
+        "primaryKey": [
+          "code"
+        ]
+      }
+    },
     {
       "name": "uk-eng",
       "path": "data/uk_eng.csv",
@@ -59,8 +115,61 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "title": "Older list with council websites (partial, about 2020)",
+      "description": "About 300 councils, counties and cities with websites and boundary links, put together by hand around 2020. Not complete, and it includes councils abolished since."
     }
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "views": [
+    {
+      "name": "councils-by-region",
+      "title": "South East England has the most council areas, 64 of the UK's 361",
+      "description": "Number of local council areas in each region of England and in Scotland, Wales and Northern Ireland, May 2026.",
+      "resources": [
+        "uk-council-areas"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "region",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelLimit": 240
+            }
+          },
+          "x": {
+            "aggregate": "count",
+            "type": "quantitative",
+            "axis": {
+              "title": "Council areas",
+              "grid": true,
+              "tickCount": 7
+            }
+          },
+          "tooltip": [
+            {
+              "field": "region",
+              "type": "nominal",
+              "title": "Region"
+            },
+            {
+              "aggregate": "count",
+              "type": "quantitative",
+              "title": "Council areas"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
