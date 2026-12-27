@@ -7,7 +7,7 @@ The UK has 361 local council areas, and South East England has more than any oth
 ## Files
 
 - `data/uk-council-areas.csv`: all 361 council areas in May 2026. County councils sit above the English districts, so they appear in the `county` column, not as rows of their own. Built by `scripts/councils.py`.
-- `data/uk_eng.csv`: the older list, put together by hand around 2020. About 120 of today's council areas are missing from it, or are there under a county or a shorter name. It still lists the districts of Northamptonshire (abolished in 2021), and of Cumbria, North Yorkshire and Somerset (abolished in 2023), and Dyfed, abolished in 1996. Its `tag` column calls many ordinary districts boroughs. Use the first file for a current list.
+- `data/uk_eng.csv`: the older list, put together by hand around 2020. About 115 of today's council areas are missing from it, and nearly 80 more are there only as a county or under a shorter name. It still lists the districts of Northamptonshire (abolished in 2021), and of Cumbria, North Yorkshire and Somerset (abolished in 2023), and Dyfed, abolished in 1996. Its `tag` column calls many ordinary districts boroughs. Use the first file for a current list.
 
 The council areas file contains public sector information from the Office for National Statistics licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
